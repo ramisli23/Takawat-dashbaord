@@ -1,263 +1,289 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TokWatt — Combien d'électricité consomme une question posée à une IA ?</title>
-<meta name="description" content="Une enquête illustrée et interactive, sans jargon, sur l'énergie et le carbone de l'intelligence artificielle.">
+<title>TokWatt — How much electricity does one question to an AI use?</title>
+<meta name="description" content="An illustrated, interactive investigation — no jargon — into the energy and carbon footprint of artificial intelligence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f47230'/%3E%3Cpath d='M36 8 16 36h13l-3 20 22-30H35z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<a class="skip" href="#main">Aller au contenu</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg-grid" aria-hidden="true"></div>
 
 <header class="top" id="top">
   <a class="brand" href="#hero"><span class="bolt" aria-hidden="true">⚡</span> TokWatt</a>
   <nav aria-label="Sections">
-    <a href="#essentiel">L'essentiel</a><a href="#echelle">L'échelle</a><a href="#desaccord">Pourquoi ça diverge</a>
-    <a href="#carbone">Le carbone</a><a href="#monde">Le monde</a><a href="#vous">Et vous ?</a>
-    <a href="#labo3d">Labo 3D</a><a href="#glossaire">Glossaire</a>
+    <a href="#essentiel">The Essentials</a><a href="#echelle">The Scale</a><a href="#desaccord">Why Numbers Diverge</a>
+    <a href="#carbone">Carbon</a><a href="#monde">The World</a><a href="#vous">What About You?</a>
+    <a href="#labo3d">3D Lab</a><a href="#glossaire">Glossary</a>
   </nav>
 </header>
 
 <main id="main">
 <!-- ───────────── HERO ───────────── -->
 <section class="hero" id="hero">
+  <div class="hero-glow glow-a" aria-hidden="true"></div>
+  <div class="hero-glow glow-b" aria-hidden="true"></div>
+  <div class="hero-floor" aria-hidden="true"></div>
   <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Enquête · 134 estimations · 13 sources · 19 usages de l'IA</p>
-      <h1>Combien d'électricité consomme <em>une question</em> posée à une IA&nbsp;?</h1>
-      <p class="lead">Chaque réponse d'un chatbot fait tourner des ordinateurs géants. Mais combien d'énergie, exactement&nbsp;?
-      Voici le voyage en chiffres — sans jargon, avec des graphiques que l'on peut toucher, tourner et explorer en 3D.</p>
-      <div class="cta"><a class="btn primary" href="#essentiel">Commencer le voyage ↓</a><a class="btn ghost" href="#vous">Calculer ma consommation</a></div>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Investigation · 134 estimates · 13 sources · 19 AI uses</p>
+      <h1>How much electricity does <em>one question</em> to an AI use?</h1>
+      <p class="lead">Every answer from a chatbot spins up giant computers. But how much energy, exactly?
+      Here is the journey in numbers — no jargon, with charts you can touch, rotate and explore in 3D.</p>
+      <div class="cta"><a class="btn primary" href="#essentiel">Start the journey ↓</a><a class="btn ghost" href="#vous">Calculate my usage</a></div>
+      <div class="hero-stats" aria-hidden="true">
+        <div><b>134</b><span>estimates</span></div>
+        <div><b>13</b><span>sources</span></div>
+        <div><b>19</b><span>uses</span></div>
+      </div>
     </div>
-    <div class="hero-card" aria-label="Une question courte, en chiffres">
-      <div class="hc-label">Une question courte à un chatbot</div>
-      <div class="hc-big"><span data-count="0,34" data-dec="2">0,34</span><small>Wh</small></div>
-      <p>c'est environ <b>65 questions</b> pour recharger un smartphone une fois.</p>
-      <div class="dots" id="dots" role="img" aria-label="65 questions remplissent une charge de téléphone"></div>
-      <div class="hc-foot">1 point = 1 question · l'ensemble = 1 batterie de téléphone (22 Wh)</div>
+    <div class="hero-visual">
+      <div class="cube-stage" aria-hidden="true">
+        <div class="cube">
+          <div class="face front">⚡</div>
+          <div class="face back">CO₂</div>
+          <div class="face right">Wh</div>
+          <div class="face left">AI</div>
+          <div class="face top">?</div>
+          <div class="face bottom">⏱</div>
+        </div>
+        <div class="cube-shadow"></div>
+      </div>
+      <div class="hero-card tilt" aria-label="A short question, in numbers">
+        <div class="hc-label">A short question to a chatbot</div>
+        <div class="hc-big"><span data-count="0.34" data-dec="2">0.34</span><small>Wh</small></div>
+        <p>that's about <b>65 questions</b> to charge a smartphone once.</p>
+        <div class="dots" id="dots" role="img" aria-label="65 questions fill one phone charge"></div>
+        <div class="hc-foot">1 dot = 1 question · the whole grid = 1 phone battery (22 Wh)</div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ───────────── L'ESSENTIEL ───────────── -->
+<!-- ───────────── THE ESSENTIALS ───────────── -->
 <section class="sec" id="essentiel">
   <div class="wrap">
-    <p class="kicker">Chapitre 1</p>
-    <h2>L'essentiel en 60 secondes</h2>
+    <p class="kicker">Chapter 1</p>
+    <h2>The essentials in 60 seconds</h2>
     <div class="grid3 kpis">
-      <article class="card kpi"><div class="n blue"><span data-count="0,34" data-dec="2">0,34</span> Wh</div><h3>Une question courte</h3><p>Entre 0,16 et 0,99 Wh selon les mesures. Moins qu'une minute de LED allumée.</p></article>
-      <article class="card kpi"><div class="n orange">× <span>951 327</span></div><h3>L'écart entre usages</h3><p>Du plus petit classifieur de texte à une journée de code avec des agents IA : près d'un million de fois plus d'énergie.</p></article>
-      <article class="card kpi"><div class="n aqua"><span>23</span> ×</div><h3>L'effet du pays</h3><p>La même question émet 23 fois plus de CO₂ avec le réseau électrique algérien qu'avec le norvégien.</p></article>
+      <article class="card kpi tilt"><div class="n blue"><span data-count="0.34" data-dec="2">0.34</span> Wh</div><h3>A short question</h3><p>Between 0.16 and 0.99 Wh depending on the measurement. Less than a minute of an LED bulb.</p></article>
+      <article class="card kpi tilt"><div class="n orange">× <span>951,327</span></div><h3>The gap between uses</h3><p>From the smallest text classifier to a full day of coding with AI agents: almost a million times more energy.</p></article>
+      <article class="card kpi tilt"><div class="n aqua"><span>23</span> ×</div><h3>The country effect</h3><p>The same question emits 23 times more CO₂ on the Algerian grid than on the Norwegian one.</p></article>
     </div>
     <div class="story-list">
-      <div><span class="num">1</span><p><b>Une question courte coûte très peu</b> — de l'ordre de 1,1 recherche Google de 2009.</p></div>
-      <div><span class="num">2</span><p><b>Ce qui change tout, c'est le type d'usage</b> : réfléchir, générer une vidéo ou déléguer à un agent consomme des dizaines à des milliers de fois plus.</p></div>
-      <div><span class="num">3</span><p><b>Les experts ne mesurent pas la même chose</b> : les chiffres divergent, d'où des fourchettes plutôt qu'un nombre unique.</p></div>
-      <div><span class="num">4</span><p><b>Le carbone dépend de l'électricité locale</b>, pas seulement de la machine.</p></div>
-      <div><span class="num">5</span><p><b>À l'échelle mondiale</b>, les questions courtes pèsent peu ; ce sont les usages lourds et la croissance des data centers qui comptent.</p></div>
+      <div><span class="num">1</span><p><b>A short question costs very little</b> — on the order of one 2009 Google search.</p></div>
+      <div><span class="num">2</span><p><b>What changes everything is the type of use</b>: reasoning, generating a video or delegating to an agent uses tens to thousands of times more.</p></div>
+      <div><span class="num">3</span><p><b>Experts do not all measure the same thing</b>: the numbers diverge, hence ranges rather than a single figure.</p></div>
+      <div><span class="num">4</span><p><b>Carbon depends on the local electricity</b>, not just the machine.</p></div>
+      <div><span class="num">5</span><p><b>At global scale</b>, short questions weigh little; heavy uses and the growth of data centers are what count.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ───────────── ÉCHELLE ───────────── -->
+<!-- ───────────── THE SCALE ───────────── -->
 <section class="sec alt" id="echelle">
   <div class="wrap">
-    <p class="kicker">Chapitre 2 · L'échelle</p>
-    <h2>Un escalier de 19 marches</h2>
-    <p class="intro">Chaque barre montre l'énergie d'<b>une unité</b> d'usage (une question, une image, une session…). Attention : l'échelle est <b>logarithmique</b> — chaque palier de la règle multiplie par 10. Survolez ou touchez une barre pour voir les équivalences.</p>
+    <p class="kicker">Chapter 2 · The Scale</p>
+    <h2>A staircase of 19 steps</h2>
+    <p class="intro">Each bar shows the energy of <b>one unit</b> of use (one question, one image, one session…). Careful: the scale is <b>logarithmic</b> — each step of the ruler multiplies by 10. Hover over or tap a bar to see equivalences.</p>
     <div class="ladder-legend" id="ladderLegend"></div>
     <div class="ladder" id="ladder" role="list"></div>
-    <div class="callout"><b>À retenir :</b> une question courte vaut 0,34 Wh, une réponse « qui réfléchit » 14 fois plus, une courte vidéo 364 fois plus, une session de code avec agent 943 fois plus. Une journée entière de code avec des agents IA ≈ <b>98 recharges de téléphone</b>, soit 7,5 % de la consommation quotidienne d'un foyer américain.</div>
+    <div class="callout"><b>Key takeaway:</b> a short question is worth 0.34 Wh, a “reasoning” answer 14 times more, a short video 364 times more, a coding session with an agent 943 times more. A full day of coding with AI agents ≈ <b>98 phone charges</b>, or 7.5% of a US household's daily consumption.</div>
     <div class="equiv" id="equiv"></div>
-    <details class="more"><summary>Pour les curieux : les graphiques détaillés</summary>
-      <figure class="chart"><div class="plot" data-fig="tasks" data-h="640"></div>
-        <figcaption>Les barres d'erreur montrent la fourchette basse/haute trouvée dans la littérature.</figcaption></figure>
-      <figure class="chart"><div class="plot" data-fig="phones" data-h="440"></div>
-        <figcaption>La même chose exprimée en « charges de smartphone » par unité de tâche (échelle log).</figcaption></figure>
-      <figure class="chart gif"><img id="gifimg" alt="Animation : l'échelle des tâches se révèle barre par barre" loading="lazy"><figcaption>Version animée (GIF) à partager.</figcaption></figure>
+    <details class="more"><summary>For the curious: the detailed charts</summary>
+      <figure class="chart tilt"><div class="plot" data-fig="tasks" data-h="640"></div>
+        <figcaption>The error bars show the low/high range found in the literature.</figcaption></figure>
+      <figure class="chart tilt"><div class="plot" data-fig="phones" data-h="440"></div>
+        <figcaption>The same thing expressed as “smartphone charges” per task unit (log scale).</figcaption></figure>
+      <figure class="chart gif"><img id="gifimg" alt="Animation: the task ladder reveals itself bar by bar" loading="lazy"><figcaption>Animated version (GIF) to share.</figcaption></figure>
     </details>
   </div>
 </section>
 
-<!-- ───────────── DÉSACCORD ───────────── -->
+<!-- ───────────── DISAGREEMENT ───────────── -->
 <section class="sec" id="desaccord">
   <div class="wrap">
-    <p class="kicker">Chapitre 3 · Pourquoi les chiffres divergent</p>
-    <h2>Trois raisons de ne pas se fier à un chiffre unique</h2>
+    <p class="kicker">Chapter 3 · Why the numbers diverge</p>
+    <h2>Three reasons not to trust a single number</h2>
     <div class="grid3">
-      <article class="card"><h3>1 · On ne mesure pas la même chose</h3><p>Certaines études comptent seulement les puces (GPU), d'autres ajoutent le processeur, la climatisation, les machines en réserve. Le « périmètre » change le résultat. Les auteurs du notebook ont <b>harmonisé</b> les valeurs pour les rendre comparables, sans les rendre identiques.</p></article>
-      <article class="card"><h3>2 · Une source domine</h3><p>Une seule publication (Jegham et al., 2025, pas encore relue par les pairs) fournit 91 des 134 estimations, soit 68 %. Il faut le savoir pour lire les médianes.</p></article>
-      <article class="card"><h3>3 · L'incertitude est énorme sur certains usages</h3><p>Pour une question courte, la fourchette va de 0,16 à 0,99 Wh. Pour la vidéo, de 4 à 944 Wh : un rapport de plus de 200.</p></article>
+      <article class="card tilt"><h3>1 · We don't measure the same thing</h3><p>Some studies count only the chips (GPU), others add the CPU, cooling and standby machines. The “boundary” changes the result. The notebook's authors <b>harmonized</b> the values to make them comparable, without making them identical.</p></article>
+      <article class="card tilt"><h3>2 · One source dominates</h3><p>A single publication (Jegham et al., 2025, not yet peer-reviewed) provides 91 of the 134 estimates, or 68%. You need to know that to read the medians.</p></article>
+      <article class="card tilt"><h3>3 · Uncertainty is huge for some uses</h3><p>For a short question, the range goes from 0.16 to 0.99 Wh. For video, from 4 to 944 Wh: a ratio of more than 200.</p></article>
     </div>
-    <figure class="chart"><div class="plot" data-fig="bootstrap" data-h="440"></div>
-      <figcaption><b>Comment lire :</b> chaque point est la médiane des estimations ; la barre est un intervalle de confiance à 95 % (bootstrap). Plus la barre est longue, moins on sait. La vidéo est la plus incertaine.</figcaption></figure>
+    <figure class="chart tilt"><div class="plot" data-fig="bootstrap" data-h="440"></div>
+      <figcaption><b>How to read:</b> each point is the median of the estimates; the bar is a 95% confidence interval (bootstrap). The longer the bar, the less we know. Video is the most uncertain.</figcaption></figure>
     <div class="grid2">
-      <figure class="chart"><div class="plot" data-fig="sources" data-h="460"></div>
-        <figcaption>Pour la question courte, les sources donnent des valeurs différentes mais le test statistique (Kruskal-Wallis, p = 0,61) ne détecte <b>pas de biais net</b> d'une source.</figcaption></figure>
-      <figure class="chart"><div class="plot" data-fig="spread" data-h="460"></div>
-        <figcaption>Rapport entre valeur haute et valeur basse, par usage. Plus c'est grand, moins on sait.</figcaption></figure>
+      <figure class="chart tilt"><div class="plot" data-fig="sources" data-h="460"></div>
+        <figcaption>For the short question, sources give different values but the statistical test (Kruskal-Wallis, p = 0.61) finds <b>no clear source bias</b>.</figcaption></figure>
+      <figure class="chart tilt"><div class="plot" data-fig="spread" data-h="460"></div>
+        <figcaption>Ratio between the high value and the low value, by use. The larger it is, the less we know.</figcaption></figure>
     </div>
-    <h3 class="sub">Qu'est-ce qui fait vraiment varier l'énergie ?</h3>
+    <h3 class="sub">What really makes energy vary?</h3>
     <div class="grid2 tight">
       <div class="prose">
-        <p>Le <b>modèle</b> et le <b>matériel</b> pèsent lourd. Un modèle d'apprentissage automatique (gradient boosting) qui connaît seulement la tâche explique très peu (R² = 0,07) ; avec la méthode, le matériel, le périmètre et la taille du modèle, il atteint R² = 0,57.</p>
-        <p>Les modèles plus gros consomment davantage : sur l'échantillon étudié, <b>l'énergie croît comme la taille du modèle à la puissance 0,65</b> — multiplier la taille par 10 multiplie l'énergie par environ 4,5.</p>
-        <p>Les mots <b>produits</b> par l'IA coûtent bien plus que les mots lus : environ 8 fois plus par token dans l'ajustement du notebook (de 5 à 21 fois selon les sources).</p>
-        <p class="note">Ce sont des <b>associations</b>, pas des preuves de cause à effet.</p>
+        <p>The <b>model</b> and <b>hardware</b> weigh heavily. A machine-learning model (gradient boosting) that only knows the task explains very little (R² = 0.07); with the method, hardware, boundary and model size, it reaches R² = 0.57.</p>
+        <p>Bigger models consume more: in the sample studied, <b>energy grows with model size to the power 0.65</b> — multiplying size by 10 multiplies energy by about 4.5.</p>
+        <p>The words <b>produced</b> by the AI cost far more than the words read: about 8 times more per token in the notebook's fit (5 to 21 times depending on the source).</p>
+        <p class="note">These are <b>associations</b>, not proof of cause and effect.</p>
       </div>
-      <figure class="chart"><div class="plot" data-fig="importance" data-h="420"></div>
-        <figcaption>Importance de chaque variable (plus la barre est longue, plus la prédiction se dégrade sans elle).</figcaption></figure>
+      <figure class="chart tilt"><div class="plot" data-fig="importance" data-h="420"></div>
+        <figcaption>Importance of each variable (the longer the bar, the more the prediction degrades without it).</figcaption></figure>
     </div>
-    <details class="more"><summary>Autres comparaisons</summary>
+    <details class="more"><summary>Other comparisons</summary>
       <div class="grid2">
-        <figure class="chart"><div class="plot" data-fig="openprop" data-h="440"></div><figcaption>Modèles ouverts vs propriétaires : pas de différence statistiquement nette.</figcaption></figure>
-        <figure class="chart"><div class="plot" data-fig="params" data-h="440"></div><figcaption>Énergie selon le nombre de paramètres du modèle (échelles log).</figcaption></figure>
+        <figure class="chart tilt"><div class="plot" data-fig="openprop" data-h="440"></div><figcaption>Open-weight vs proprietary models: no statistically clear difference.</figcaption></figure>
+        <figure class="chart tilt"><div class="plot" data-fig="params" data-h="440"></div><figcaption>Energy by number of model parameters (log scales).</figcaption></figure>
       </div>
-      <figure class="chart"><div class="plot" data-fig="ecdf" data-h="460"></div><figcaption>Part cumulée des estimations sous un seuil d'énergie, par usage.</figcaption></figure>
+      <figure class="chart tilt"><div class="plot" data-fig="ecdf" data-h="460"></div><figcaption>Cumulative share of estimates below an energy threshold, by use.</figcaption></figure>
     </details>
   </div>
 </section>
 
-<!-- ───────────── CARBONE ───────────── -->
+<!-- ───────────── CARBON ───────────── -->
 <section class="sec alt" id="carbone">
   <div class="wrap">
-    <p class="kicker">Chapitre 4 · Le carbone</p>
-    <h2>La même question, un autre pays, un autre impact</h2>
-    <p class="intro">Le CO₂ d'une question dépend de la façon dont l'électricité est produite. Le réseau algérien émet <b>633 g de CO₂e par kWh</b>, soit 1,38 fois la moyenne mondiale et 23 fois la Norvège (28 g/kWh). La France est à 41 g/kWh.</p>
+    <p class="kicker">Chapter 4 · Carbon</p>
+    <h2>The same question, another country, another impact</h2>
+    <p class="intro">The CO₂ of a question depends on how the electricity is produced. The Algerian grid emits <b>633 g CO₂e per kWh</b>, 1.38 times the world average and 23 times Norway (28 g/kWh). France is at 41 g/kWh.</p>
     <div class="grid3 kpis">
-      <article class="card kpi"><div class="n red"><span>0,22</span> g</div><h3>Algérie</h3><p>CO₂e pour une question courte.</p></article>
-      <article class="card kpi"><div class="n aqua"><span>0,014</span> g</div><h3>France</h3><p>La même question, grâce au nucléaire.</p></article>
-      <article class="card kpi"><div class="n blue">× <span>23</span></div><h3>Algérie / Norvège</h3><p>Même ordinateur, électricité différente.</p></article>
+      <article class="card kpi tilt"><div class="n red"><span>0.22</span> g</div><h3>Algeria</h3><p>CO₂e for a short question.</p></article>
+      <article class="card kpi tilt"><div class="n aqua"><span>0.014</span> g</div><h3>France</h3><p>The same question, thanks to nuclear power.</p></article>
+      <article class="card kpi tilt"><div class="n blue">× <span>23</span></div><h3>Algeria / Norway</h3><p>Same computer, different electricity.</p></article>
     </div>
-    <figure class="chart"><div class="plot" data-fig="map" data-h="520"></div>
-      <figcaption><b>Comment lire :</b> plus la couleur est rouge, plus une question courte émet de CO₂e dans ce pays (valeur du réseau national le plus récent).</figcaption></figure>
-    <figure class="chart"><div class="plot" data-fig="mapanim" data-h="560"></div>
-      <figcaption>Animation : appuyez sur ▶ pour passer d'un usage à l'autre ; la couleur est en échelle logarithmique.</figcaption></figure>
-    <figure class="chart"><div class="plot" data-fig="co2bars" data-h="460"></div>
-      <figcaption>CO₂e par usage pour six réseaux (échelle log).</figcaption></figure>
-    <div class="callout"><b>Précision :</b> on utilise une moyenne annuelle nationale. Le data center qui vous répond a sa propre électricité, qui peut être plus verte ou plus carbonée.</div>
+    <figure class="chart tilt"><div class="plot" data-fig="map" data-h="520"></div>
+      <figcaption><b>How to read:</b> the redder the color, the more CO₂e a short question emits in that country (most recent national grid value).</figcaption></figure>
+    <figure class="chart tilt"><div class="plot" data-fig="mapanim" data-h="560"></div>
+      <figcaption>Animation: press ▶ to move from one use to the next; the color is on a logarithmic scale.</figcaption></figure>
+    <figure class="chart tilt"><div class="plot" data-fig="co2bars" data-h="460"></div>
+      <figcaption>CO₂e per use for six grids (log scale).</figcaption></figure>
+    <div class="callout"><b>Fine print:</b> we use an annual national average. The data center answering you has its own electricity, which may be greener or more carbon-intensive.</div>
   </div>
 </section>
 
-<!-- ───────────── MONDE ───────────── -->
+<!-- ───────────── THE WORLD ───────────── -->
 <section class="sec" id="monde">
   <div class="wrap">
-    <p class="kicker">Chapitre 5 · Le monde</p>
-    <h2>Quand des milliards de questions s'additionnent</h2>
-    <p class="intro">Imaginons 1 milliard de messages par jour, tous de type « question courte ». C'est une hypothèse basse : les usages longs ou en raisonnement font monter le total.</p>
+    <p class="kicker">Chapter 5 · The World</p>
+    <h2>When billions of questions add up</h2>
+    <p class="intro">Suppose 1 billion messages per day, all of the “short question” type. That is a low assumption: long or reasoning uses push the total up.</p>
     <div class="grid3 kpis">
-      <article class="card kpi"><div class="n blue"><span>124</span> GWh/an</div><h3>Scénario central</h3><p>Fourchette : 58 à 361 GWh par an.</p></article>
-      <article class="card kpi"><div class="n orange"><span>0,03</span> %</div><h3>Des data centers du monde (2024)</h3><p>Environ 415 TWh au total en 2024.</p></article>
-      <article class="card kpi"><div class="n aqua"><span>21</span> M$</div><h3>Facture d'électricité</h3><p>À 0,168 $ le kWh, par an, pour ce scénario.</p></article>
+      <article class="card kpi tilt"><div class="n blue"><span>124</span> GWh/yr</div><h3>Central scenario</h3><p>Range: 58 to 361 GWh per year.</p></article>
+      <article class="card kpi tilt"><div class="n orange"><span>0.03</span>%</div><h3>Of the world's data centers (2024)</h3><p>About 415 TWh in total in 2024.</p></article>
+      <article class="card kpi tilt"><div class="n aqua"><span>21</span> M$</div><h3>Electricity bill</h3><p>At $0.168 per kWh, per year, for this scenario.</p></article>
     </div>
-    <p class="intro">Le vrai enjeu n'est pas la question courte, c'est <b>la croissance</b> : les data centers américains sont passés de 58 TWh (2014) à 176 TWh (2023), soit environ 13 % par an. L'AIE prévoit 945 TWh dans le monde en 2030, Gartner 1200 TWh — l'équivalent en puissance moyenne d'une centaine de réacteurs nucléaires.</p>
+    <p class="intro">The real issue is not the short question, it is <b>growth</b>: US data centers went from 58 TWh (2014) to 176 TWh (2023), about 13% per year. The IEA forecasts 945 TWh worldwide in 2030, Gartner 1,200 TWh — equivalent in average power to about a hundred nuclear reactors.</p>
     <div class="grid2">
-      <figure class="chart"><div class="plot" data-fig="dc" data-h="460"></div><figcaption>Électricité des data centers (TWh) selon plusieurs sources.</figcaption></figure>
-      <figure class="chart"><div class="plot" data-fig="dcproj" data-h="460"></div><figcaption>Trois scénarios 2024-2030 : ▶ pour les voir se déployer.</figcaption></figure>
+      <figure class="chart tilt"><div class="plot" data-fig="dc" data-h="460"></div><figcaption>Data-center electricity (TWh) according to several sources.</figcaption></figure>
+      <figure class="chart tilt"><div class="plot" data-fig="dcproj" data-h="460"></div><figcaption>Three scenarios 2024–2030: press ▶ to watch them unfold.</figcaption></figure>
     </div>
-    <details class="more"><summary>Détails : échelle et répartition</summary>
+    <details class="more"><summary>Details: scale and breakdown</summary>
       <div class="grid2">
-        <figure class="chart"><div class="plot" data-fig="scale" data-h="400"></div><figcaption>Énergie annuelle des messages (bas / central / haut).</figcaption></figure>
-        <figure class="chart"><div class="plot" data-fig="dcpie" data-h="400"></div><figcaption>Où se trouvent les data centers (2024).</figcaption></figure>
+        <figure class="chart tilt"><div class="plot" data-fig="scale" data-h="400"></div><figcaption>Annual energy of messages (low / central / high).</figcaption></figure>
+        <figure class="chart tilt"><div class="plot" data-fig="dcpie" data-h="400"></div><figcaption>Where the data centers are (2024).</figcaption></figure>
       </div>
     </details>
   </div>
 </section>
 
-<!-- ───────────── ET VOUS ───────────── -->
+<!-- ───────────── WHAT ABOUT YOU ───────────── -->
 <section class="sec alt" id="vous">
   <div class="wrap">
-    <p class="kicker">Chapitre 6 · Et vous&nbsp;?</p>
-    <h2>Calculez votre journée d'IA</h2>
-    <p class="intro">Déplacez les curseurs pour décrire une journée type. Le calcul utilise les valeurs centrales de l'étude ; la fourchette montre les cas extrêmes (tout au plus bas / tout au plus haut).</p>
+    <p class="kicker">Chapter 6 · What About You?</p>
+    <h2>Calculate your AI day</h2>
+    <p class="intro">Move the sliders to describe a typical day. The calculation uses the study's central values; the range shows the extreme cases (all at the low end / all at the high end).</p>
     <div class="sim" id="sim">
-      <div class="sim-in card">
-        <div class="presets" id="presets" role="group" aria-label="Profils types"></div>
+      <div class="sim-in card tilt">
+        <div class="presets" id="presets" role="group" aria-label="Typical profiles"></div>
         <div id="sliders"></div>
-        <label class="country">Pays (réseau électrique)
+        <label class="country">Country (electricity grid)
           <select id="country"></select></label>
       </div>
-      <div class="sim-out card" aria-live="polite">
-        <div class="big"><span id="o-wh">–</span><small> Wh / jour</small></div>
+      <div class="sim-out card tilt" aria-live="polite">
+        <div class="big"><span id="o-wh">–</span><small> Wh / day</small></div>
         <div class="range" id="o-range"></div>
-        <div class="stack" id="o-stack" role="img" aria-label="Répartition par activité"></div>
+        <div class="stack" id="o-stack" role="img" aria-label="Breakdown by activity"></div>
         <div class="stack-legend" id="o-legend"></div>
         <div class="out-grid">
-          <div><b id="o-kwh">–</b><span>kWh par an</span></div>
-          <div><b id="o-cost">–</b><span>dollars par an</span></div>
-          <div><b id="o-co2">–</b><span>kg CO₂e par an</span></div>
-          <div><b id="o-phone">–</b><span>charges de téléphone / jour</span></div>
+          <div><b id="o-kwh">–</b><span>kWh per year</span></div>
+          <div><b id="o-cost">–</b><span>dollars per year</span></div>
+          <div><b id="o-co2">–</b><span>kg CO₂e per year</span></div>
+          <div><b id="o-phone">–</b><span>phone charges / day</span></div>
         </div>
         <p class="insight" id="o-insight"></p>
       </div>
     </div>
-    <figure class="chart"><div class="plot" data-fig="tornado" data-h="360"></div>
-      <figcaption><b>Où est l'incertitude ?</b> Pour la journée type du notebook (20 questions courtes, 3 réponses qui réfléchissent, 1 long document, 2 images, 1 session de code avec agent), la session de code domine : son incertitude écrase toutes les autres.</figcaption></figure>
+    <figure class="chart tilt"><div class="plot" data-fig="tornado" data-h="360"></div>
+      <figcaption><b>Where is the uncertainty?</b> For the notebook's typical day (20 short questions, 3 reasoning answers, 1 long document, 2 images, 1 coding-agent session), the coding session dominates: its uncertainty dwarfs all the others.</figcaption></figure>
   </div>
 </section>
 
-<!-- ───────────── LABO 3D ───────────── -->
+<!-- ───────────── 3D LAB ───────────── -->
 <section class="sec dark" id="labo3d">
   <div class="wrap">
-    <p class="kicker">Chapitre 7 · Le labo 3D</p>
-    <h2>Explorer les données en trois dimensions</h2>
-    <p class="intro">Faites glisser pour <b>tourner</b>, utilisez la molette ou deux doigts pour <b>zoomer</b>, survolez un point pour lire le détail. Double-clic = revenir à la vue de départ. Cliquez sur une légende pour masquer un groupe.</p>
+    <p class="kicker">Chapter 7 · The 3D Lab</p>
+    <h2>Explore the data in three dimensions</h2>
+    <p class="intro">Drag to <b>rotate</b>, use the wheel or two fingers to <b>zoom</b>, hover over a point to read the details. Double-click to reset the view. Click a legend entry to hide a group.</p>
     <div class="tabs" role="tablist" id="tabs3d"></div>
     <div id="panels3d"></div>
   </div>
 </section>
 
-<!-- ───────────── SOUS LE CAPOT ───────────── -->
+<!-- ───────────── UNDER THE HOOD ───────────── -->
 <section class="sec" id="capot">
   <div class="wrap">
-    <p class="kicker">Chapitre 8 · Sous le capot</p>
-    <h2>D'où viennent les données&nbsp;?</h2>
-    <p class="intro">L'étude croise 10 tables (estimations, tâches, sources, pays, macro-économie…). L'audit qualité n'a trouvé <b>aucune référence orpheline</b> entre tables et une seule estimation aberrante sur 134.</p>
+    <p class="kicker">Chapter 8 · Under the Hood</p>
+    <h2>Where does the data come from?</h2>
+    <p class="intro">The study crosses 10 tables (estimates, tasks, sources, countries, macroeconomics…). The quality audit found <b>no orphan references</b> between tables and only one outlier estimate out of 134.</p>
     <div class="grid2">
-      <figure class="chart"><div class="plot" data-fig="sankey" data-h="460"></div><figcaption>Largeur des flux = nombre d'estimations : type de source → famille d'usage → méthode.</figcaption></figure>
-      <figure class="chart"><div class="plot" data-fig="treemap" data-h="460"></div><figcaption>Taille = nombre d'estimations ; couleur = énergie moyenne.</figcaption></figure>
+      <figure class="chart tilt"><div class="plot" data-fig="sankey" data-h="460"></div><figcaption>Flow width = number of estimates: source type → use family → method.</figcaption></figure>
+      <figure class="chart tilt"><div class="plot" data-fig="treemap" data-h="460"></div><figcaption>Size = number of estimates; color = average energy.</figcaption></figure>
     </div>
-    <details class="more"><summary>Couverture sources × tâches</summary>
-      <figure class="chart"><div class="plot" data-fig="coverage" data-h="520"></div><figcaption>Chaque case compte les estimations d'une source pour un usage : beaucoup de cases vides, donc des conclusions à nuancer.</figcaption></figure>
+    <details class="more"><summary>Source × task coverage</summary>
+      <figure class="chart tilt"><div class="plot" data-fig="coverage" data-h="520"></div><figcaption>Each cell counts the estimates from a source for a use: many empty cells, so conclusions should be nuanced.</figcaption></figure>
     </details>
-    <details class="more"><summary>Simulation Monte-Carlo (animation)</summary>
-      <figure class="chart"><div class="plot" data-fig="mc" data-h="440"></div><figcaption>Plus on tire de journées simulées, plus la distribution se stabilise.</figcaption></figure>
+    <details class="more"><summary>Monte-Carlo simulation (animation)</summary>
+      <figure class="chart tilt"><div class="plot" data-fig="mc" data-h="440"></div><figcaption>The more simulated days you draw, the more the distribution stabilizes.</figcaption></figure>
     </details>
   </div>
 </section>
 
-<!-- ───────────── LIMITES + GLOSSAIRE ───────────── -->
+<!-- ───────────── LIMITS + GLOSSARY ───────────── -->
 <section class="sec alt" id="glossaire">
   <div class="wrap">
-    <p class="kicker">Chapitre 9 · Précautions et lexique</p>
-    <h2>Lire ces résultats avec prudence</h2>
+    <p class="kicker">Chapter 9 · Caveats and Glossary</p>
+    <h2>Read these results with caution</h2>
     <ul class="limits">
-      <li>Les estimations sont <b>harmonisées</b>, pas identiques : lisez les fourchettes plutôt que les médianes.</li>
-      <li>Le scénario mondial (questions courtes seulement) est une <b>borne basse</b>.</li>
-      <li>Le modèle explicatif décrit des <b>associations</b>, pas des causes.</li>
-      <li>L'intensité carbone est une <b>moyenne nationale annuelle</b>, pas celle du data center qui vous répond.</li>
+      <li>The estimates are <b>harmonized</b>, not identical: read the ranges rather than the medians.</li>
+      <li>The global scenario (short questions only) is a <b>lower bound</b>.</li>
+      <li>The explanatory model describes <b>associations</b>, not causes.</li>
+      <li>Carbon intensity is an <b>annual national average</b>, not that of the data center answering you.</li>
     </ul>
-    <h3 class="sub">Petit lexique</h3>
+    <h3 class="sub">A short glossary</h3>
     <dl class="gloss">
-      <div><dt>Wh (wattheure)</dt><dd>Énergie d'un appareil de 1 watt qui fonctionne 1 heure. Une ampoule LED de 10 W allumée 6 minutes = 1 Wh.</dd></div>
-      <div><dt>kWh, GWh, TWh</dt><dd>1 kWh = 1 000 Wh ; 1 GWh = un million de kWh ; 1 TWh = un milliard de kWh.</dd></div>
-      <div><dt>Token</dt><dd>Morceau de mot : l'unité de texte que lit et écrit une IA. Un mot français ≈ 1,3 token.</dd></div>
-      <div><dt>CO₂e</dt><dd>« Équivalent CO₂ » : les gaz à effet de serre exprimés en une seule unité.</dd></div>
-      <div><dt>Intensité carbone</dt><dd>Grammes de CO₂e émis pour produire 1 kWh d'électricité dans un pays.</dd></div>
-      <div><dt>Data center</dt><dd>Bâtiment rempli de serveurs, qui héberge les IA.</dd></div>
-      <div><dt>Réacteur (1 GW)</dt><dd>Un grand réacteur nucléaire produit environ 1 GW, soit 8,76 TWh par an.</dd></div>
-      <div><dt>Échelle logarithmique</dt><dd>Chaque graduation multiplie par 10 au lieu d'ajouter : elle permet d'afficher des valeurs très différentes sur un même graphique.</dd></div>
-      <div><dt>Harmonisation</dt><dd>Ajustement des valeurs pour qu'elles couvrent le même périmètre (puces + serveur + refroidissement…).</dd></div>
-      <div><dt>Bootstrap, R², p</dt><dd>Outils statistiques : mesure de l'incertitude (bootstrap), part du phénomène expliquée (R², entre 0 et 1), probabilité qu'un écart soit dû au hasard (p).</dd></div>
+      <div><dt>Wh (watt-hour)</dt><dd>Energy used by a 1-watt device running for 1 hour. A 10 W LED bulb lit for 6 minutes = 1 Wh.</dd></div>
+      <div><dt>kWh, GWh, TWh</dt><dd>1 kWh = 1,000 Wh; 1 GWh = one million kWh; 1 TWh = one billion kWh.</dd></div>
+      <div><dt>Token</dt><dd>A piece of a word: the unit of text an AI reads and writes. One English word ≈ 1.3 tokens.</dd></div>
+      <div><dt>CO₂e</dt><dd>“CO₂ equivalent”: greenhouse gases expressed in a single unit.</dd></div>
+      <div><dt>Carbon intensity</dt><dd>Grams of CO₂e emitted to produce 1 kWh of electricity in a country.</dd></div>
+      <div><dt>Data center</dt><dd>A building full of servers that hosts AI models.</dd></div>
+      <div><dt>Reactor (1 GW)</dt><dd>A large nuclear reactor produces about 1 GW, or 8.76 TWh per year.</dd></div>
+      <div><dt>Logarithmic scale</dt><dd>Each graduation multiplies by 10 instead of adding: it lets very different values appear on the same chart.</dd></div>
+      <div><dt>Harmonization</dt><dd>Adjusting values so they cover the same boundary (chips + server + cooling…).</dd></div>
+      <div><dt>Bootstrap, R², p</dt><dd>Statistical tools: a measure of uncertainty (bootstrap), the share of the phenomenon explained (R², between 0 and 1), the probability that a difference is due to chance (p).</dd></div>
     </dl>
   </div>
 </section>
 </main>
 
 <footer class="foot"><div class="wrap">
-  <p><b>⚡ TokWatt</b> — site généré automatiquement par le notebook <i>TokWatt Advanced Analysis</i>. Les graphiques sont ceux du notebook ; les chiffres affichés viennent de ses résultats.</p>
+  <p><b>⚡ TokWatt</b> — site generated automatically from the notebook <i>TokWatt Advanced Analysis</i>. The charts come from the notebook; the figures shown come from its results.</p>
 </div></footer>
 
 <script src="assets/data.js"></script>
