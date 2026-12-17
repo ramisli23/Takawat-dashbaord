@@ -99,31 +99,8 @@ function render(el){
   window.Plotly.newPlot(el,{data:JSON.parse(JSON.stringify(f.data)),layout:lay,frames:f.frames||[],config:cfg});
 }
 var plIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){render(e.target);}});},{rootMargin:'250px'});
-function observePlots(){$$('.plot').forEach(function(el){if(el.closest('.panel')||el.closest('details'))return;plIO.observe(el);});}
+function observePlots(){$$('.plot').forEach(function(el){if(el.closest('details'))return;plIO.observe(el);});}
 $$('details.more').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)$$('.plot',d).forEach(render);});});
-
-/* 3D tabs */
-var TABS=[
- ['s3d_tokens','Cloud: tokens × energy','Each dot is an estimate. The higher it is, the greater the energy; the colors show the use types.','The more tokens (pieces of words) are read and written, the more energy rises — but not smoothly: the model and method matter too.'],
- ['s3d_rotate','Auto-rotation','The same point cloud, spinning on its own (press ▶ / ⏸).','Handy for seeing the overall shape without touching the mouse.'],
- ['s3d_surf','Surface: use × prompt size','A “mountain”: the height is the median energy (log scale) for each use and request size.','The longer the request, the higher the surface; reasoning is the tallest.'],
- ['s3d_co2','Surface: CO₂ by use and country','The height is the CO₂e emitted per unit of use, for each country.','Two effects appear at once: the use (one axis) and the country (the other). The two multiply.'],
- ['s3d_params','Model size','Each dot is a model whose size is known (in billions of parameters).','Bigger models consume more: the trend rises from left to right.'],
- ['s3d_usage','Your usage → kWh per year','A surface showing annual energy by number of short chats and reasoning answers per day.','Reasoning questions count for much more: the surface rises faster in their direction.'],
- ['s3d_clust','Text families','Estimates grouped automatically by their descriptions (text analysis).','The groups match the request types: short, medium, long, reasoning…'],
- ['s3d_macro','Data centers: years × series','The trajectory of data-center electricity according to several sources.','The curves rise together: growth is the major issue.']
-];
-(function(){
-  var tabs=$('#tabs3d'),panels=$('#panels3d');
-  TABS.forEach(function(t,i){if(!FIGS[t[0]])return;
-    var b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.textContent=t[1];b.setAttribute('data-i',i);tabs.appendChild(b);
-    var p=document.createElement('div');p.className='panel';p.setAttribute('role','tabpanel');p.hidden=i!==0;p.setAttribute('data-i',i);
-    p.innerHTML='<div class="why"><div><b>What you see.</b> '+t[2]+'</div><div><b>What to remember.</b> '+t[3]+'</div></div><figure class="chart"><div class="plot" data-fig="'+t[0]+'" data-h="620"></div></figure>';panels.appendChild(p);});
-  tabs.addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;var i=b.getAttribute('data-i');
-    $$('.tab',tabs).forEach(function(x){x.setAttribute('aria-selected',x===b);});
-    $$('.panel',panels).forEach(function(p){var on=p.getAttribute('data-i')===i;p.hidden=!on;if(on){var pl=$('.plot',p);render(pl);if(window.Plotly&&pl.getAttribute('data-done'))setTimeout(function(){window.Plotly.Plots.resize(pl);},50);}});});
-  var first=$('.panel:not([hidden]) .plot',panels);if(first){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){render(first);o.disconnect();}},{rootMargin:'250px'}).observe(first);}
-})();
 
 /* simulator */
 (function(){
